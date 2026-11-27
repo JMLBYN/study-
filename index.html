@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111014">
+  <meta name="description" content="A chaotic little study corner for CST first semester. Notes, PDFs, question papers and more.">
+  <title>STUDY VAULT — dump your PDFs here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="blob blob-pink"></div><div class="blob blob-lime"></div>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">S<span>V</span></span>
+      <span class="brand-copy">STUDY<span>VAULT</span><small>THE CST FILE DUMP</small></span>
+    </a>
+    <a class="top-jump" href="#materials">GO TO PDFs <span>↘</span></a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> CST FIRST SEMESTER <span class="tiny-star">✳</span> MADE BY -JMLBYN</div>
+        <h1>STUDY<br><span class="outline-word">NOW.</span><br><em>CRY LATER.</em></h1>
+        <p class="hero-text">All your class notes, PDFs, questions & exam stuff. One place. No treasure hunt in 47 WhatsApp groups.</p>
+        <a class="hero-button" href="#subjects">FIND YOUR SUBJECT <b>↘</b></a>
+      </div>
+      <div class="hero-art" aria-label="Study Vault graphic">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="big-folder"><span class="folder-tab"></span><span class="folder-label">YOUR<br>STUFF</span><span class="folder-spark">✳</span></div>
+        <div class="sticker sticker-pdf">PDF<br>PARTY</div>
+        <div class="sticker sticker-chaos">NO<br>STRESS-ish</div>
+        <div class="scribble">✷ ✷ ✷</div>
+        <div class="art-caption">OPEN • READ • PASS?</div>
+      </div>
+      <div class="hero-side-note">SCROLL<br>TO UNLOCK ↓</div>
+    </section>
+
+    <section class="stats-strip" aria-label="Library stats">
+      <div><b id="total-files">00</b><span>FILES IN THE VAULT</span></div>
+      <div><b>07</b><span>SUBJECTS TO SURVIVE</span></div>
+      <div><b id="type-count">03</b><span>WAYS TO PANIC</span></div>
+      <span class="stats-doodle">✳</span>
+    </section>
+
+    <section class="subjects-section" id="subjects">
+      <div class="section-heading">
+        <div><span class="section-kicker">01 / PICK YOUR BATTLE</span><h2>THE SUBJECTS<span class="punct">.</span></h2></div>
+        <span class="side-stamp">TAP<br>AN ICON ↙</span>
+      </div>
+      <div class="subject-grid" id="subject-grid"></div>
+    </section>
+
+    <section class="type-section">
+      <div class="section-heading compact-heading">
+        <div><span class="section-kicker">02 / WHAT ARE WE LOOKING FOR?</span><h2>THE GOODIES<span class="punct">.</span></h2></div>
+        <span class="tiny-note">pick a vibe</span>
+      </div>
+      <div class="type-grid">
+        <button class="type-tile type-all active" data-kind="all"><span class="type-icon">✳</span><span><b>EVERYTHING</b><small>all the files</small></span><i>↗</i></button>
+        <button class="type-tile type-notes" data-kind="notes"><span class="type-icon">📝</span><span><b>CLASS NOTES</b><small>the actual learning</small></span><i>↗</i></button>
+        <button class="type-tile type-questions" data-kind="question"><span class="type-icon">❓</span><span><b>QUESTION PAPERS</b><small>test your luck</small></span><i>↗</i></button>
+        <button class="type-tile type-suggestions" data-kind="suggestion"><span class="type-icon">🔥</span><span><b>EXAM SUGGESTIONS</b><small>last-minute energy</small></span><i>↗</i></button>
+      </div>
+    </section>
+
+    <section class="library-section" id="materials">
+      <div class="library-heading">
+        <div><span class="section-kicker">03 / THE ACTUAL FILES</span><h2>PDF DROP<span class="punct">.</span></h2></div>
+        <div class="result-pill"><b id="result-count">0</b><span>RESULTS</span></div>
+      </div>
+      <div class="tools-row">
+        <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search anything..." autocomplete="off"><kbd>/</kbd></label>
+        <select id="chapter-filter" aria-label="Filter by chapter"><option value="all">All chapters</option></select>
+        <select id="sort" aria-label="Sort materials"><option value="newest">Newest first</option><option value="az">Title A–Z</option><option value="subject">Subject</option></select>
+      </div>
+      <div class="current-filter"><span>YOU'RE VIEWING</span><b id="active-label">EVERYTHING / ALL SUBJECTS</b><button id="clear-filters" type="button">RESET ↺</button></div>
+      <div id="materials-grid" class="materials-grid"></div>
+      <div id="empty" class="empty hidden"><span>🫠</span><h3>NOTHING HERE. YET.</h3><p>Try another filter or add PDFs to <code>js/materials.js</code>.</p><button id="empty-reset" type="button">SHOW ME EVERYTHING ↗</button></div>
+    </section>
+
+    <footer>
+      <div class="footer-mark">SV<span>✳</span></div>
+      <div><b>STUDY VAULT</b><small>MADE FOR CST PEOPLE. GOOD LUCK OUT THERE.</small></div>
+      <span class="footer-year">2026 / END OF TRANSMISSION</span>
+    </footer>
+  </main>
+
+  <div class="preview-modal hidden" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <section class="preview-window">
+      <header class="preview-header">
+        <div class="preview-icon">PDF</div>
+        <div class="preview-heading"><strong id="preview-title">Document preview</strong><small id="preview-meta">Subject · Chapter</small></div>
+        <a id="download-link" class="download-btn" href="#" download>↓ SAVE PDF</a>
+        <button class="close-btn" id="close-preview" aria-label="Close preview">×</button>
+      </header>
+      <div class="preview-body"><iframe id="pdf-frame" title="PDF preview" src="about:blank"></iframe><div class="preview-fallback">Preview not showing? <a id="fallback-open" href="#" target="_blank" rel="noopener">OPEN PDF IN NEW TAB ↗</a></div></div>
+    </section>
+  </div>
+
+  <script src="js/materials.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
